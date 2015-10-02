@@ -35,3 +35,29 @@ function addRow(){
       };
        cell4.appendChild(element3);
 }
+
+
+
+**For Dynamic input radio buttons and to get values**
+
+if($.trim($("#feeback").val()) != ""){
+		jQuery('input[type=radio]').each(function () {
+			if(this.checked == true){
+				var optionId = $(this).attr("id");
+				var value = $(this).val();
+				var object = $(this).parent().find('[type=hidden]');
+				var subObject = "";
+				jQuery( $(this).parent().find('[type=hidden]')).each(function (i) {
+					if(i == 0){
+						object = $(this);
+					}else{
+						subObject = $(this);
+					}
+				})
+				
+				var hiddenOptionId = object;
+				$(hiddenOptionId).val(optionId);
+				var hiddenOptionvalue = subObject;
+				$(hiddenOptionvalue).val(value);
+			}
+		});
