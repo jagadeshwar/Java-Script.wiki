@@ -61,3 +61,38 @@ if($.trim($("#feeback").val()) != ""){
 				$(hiddenOptionvalue).val(value);
 			}
 		});
+
+
+
+
+
+
+var formData = new FormData();
+		formData.append("wirelessNumber", $('#ajaxCurrMTN').val());
+		formData.append("primaryPlanId", $('#primaryChoosePlanId').val()); 
+		formData.append("dfPlanId", $('#dfChoosePlanId').val());
+		formData.append("tfPlanId", $('#tfChoosePlanId').val());
+		formData.append("voiceOrData", "voice");
+		formData.append("notes", $('#notes').val());
+		
+		$.ajax({
+			url : 'analytics_saveUpdates.action',
+			cache : false,
+			data : formData,
+			type : 'POST',
+			contentType : false,
+			processData : false,
+			dataType: 'text',
+			success : function(Data) {
+				if(Data == 'success'){
+					$("#successMess").html("Rate plan proposals saved successfully");
+					$("#successMess").show();
+					setTimeout("$('#successMess').fadeOut('slow');",2000);
+				}else{
+					$("#errorMess").html("Unable to save the Rate plan proposals");
+					$("#errorMess").show();
+					setTimeout("$('#errorMess').fadeOut('slow');",2000);
+				}
+				$("#processdiv").hide();
+			}
+		});
