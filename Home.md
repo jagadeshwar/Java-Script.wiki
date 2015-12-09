@@ -96,3 +96,29 @@ var formData = new FormData();
 				$("#processdiv").hide();
 			}
 		});
+
+
+
+
+function showTicketDetails(ticketId,ticketCode,helpdeskCompanyId,url){
+	var formObj = document.createElement("form");
+	formObj.setAttribute("method", "post");
+	formObj.setAttribute("action", url);
+	var input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "ticketId";
+    input.value = ticketId;
+    formObj.appendChild(input);
+    var input2 = document.createElement("input");
+    input2.type = "hidden";
+    input2.name = "companyId";
+    input2.value = helpdeskCompanyId;
+    formObj.appendChild(input2);
+    var input3 = document.createElement("input");
+    input3.type = "hidden";
+    input3.name = "ticketCode";
+    input3.value = ticketCode;
+    formObj.appendChild(input3);
+    document.body.appendChild(formObj);
+    formObj.submit();
+}
